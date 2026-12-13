@@ -1,0 +1,29 @@
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Dataset
+dataset/raw/*
+dataset/processed/*
+!dataset/raw/.gitkeep
+!dataset/processed/.gitkeep
+
+# Models
+models/*.keras
+models/*.h5
+!models/waste_classifier_mobilenetv2.keras
+
+# Backup
+backup/
+
+# Other
+*.log
+.DS_Store
+
