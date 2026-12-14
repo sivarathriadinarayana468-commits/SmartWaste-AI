@@ -39,7 +39,7 @@ PLASTIC_CONDITION_CLASSES = [
 ]
 
 WASTE_MODEL_PATH = MODELS_DIR / "waste_classifier.keras"
-MOBILENET_MODEL_PATH = MODELS_DIR / "waste_classifier_mobilenetv2.keras"
+MOBILENET_MODEL_PATH = MODELS_DIR / "waste_classifier_mobilenetv2_improved.keras"
 
 PLASTIC_MODEL_PATH = MODELS_DIR / "plastic_condition_classifier.keras"
 CLASS_LABELS_PATH = MODELS_DIR / "class_labels.json"

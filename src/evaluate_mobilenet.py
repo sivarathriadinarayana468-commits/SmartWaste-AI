@@ -9,7 +9,7 @@ from src.config import (
 )
 from src.preprocessing import build_tf_dataset
 
-MODEL_PATH = "models/waste_classifier_mobilenetv2.keras"
+MODEL_PATH = "models/waste_classifier_mobilenetv2_improved.keras"
 
 with open(CLASS_LABELS_PATH, "r", encoding="utf-8") as f:
     label_map = json.load(f)
@@ -53,7 +53,7 @@ print(classification_report(
 print("\nCONFUSION MATRIX:")
 print(matrix)
 
-with open("models/mobilenetv2_test_metrics.json", "w") as f:
+with open("models/mobilenetv2_improved_test_metrics.json", "w") as f:
     json.dump({
         "test_accuracy": accuracy,
         "classification_report": report,
