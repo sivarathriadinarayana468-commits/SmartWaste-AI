@@ -1,10 +1,12 @@
-## SmartWaste AI – Deep Learning Based Waste Classification with Smart Recycling Advisor
+SmartWaste AI
+
+Deep Learning Based Waste Classification with Smart Recycling Advisor
 
 SmartWaste AI is a deep learning-based application that identifies different types of waste from uploaded images and provides suitable recycling and disposal recommendations.
 
-The application uses **MobileNetV2 Transfer Learning with Class Weighting** for waste image classification and **Streamlit** for its interactive web interface.
+The application uses MobileNetV2 Transfer Learning for waste image classification and Streamlit for its interactive web interface.
 
-## Key Features
+1. Key Features
 
 - Upload waste images in JPG, JPEG, and PNG formats.
 - Classify waste into six categories:
@@ -14,14 +16,14 @@ The application uses **MobileNetV2 Transfer Learning with Class Weighting** for 
   - Paper
   - Plastic
   - Trash
-- Display the predicted category and model confidence.
+- Display predicted category and model confidence.
 - Show probability distribution for all six categories.
 - Provide category-specific recycling instructions.
 - Display disposal recommendations.
 - Explain environmental benefits.
 - Provide practical waste-handling tips.
 
-## Technologies Used
+2. Technologies Used
 
 | Category | Technologies |
 |---|---|
@@ -34,43 +36,47 @@ The application uses **MobileNetV2 Transfer Learning with Class Weighting** for 
 | Development Environment | VS Code |
 | Version Control | Git and GitHub |
 
-## Dataset Description
+3. Dataset Description
 
 The project uses a waste image dataset containing six categories:
 
-Cardboard, Glass, Metal, Paper, Plastic, and Trash.
+1. Cardboard
+2. Glass
+3. Metal
+4. Paper
+5. Plastic
+6. Trash
 
 Dataset preprocessing includes image verification, duplicate removal, resizing, normalization, and dataset splitting.
 
-### Dataset Distribution
+Dataset Distribution
 
 | Dataset | Number of Images |
 |---|---:|
 | Training | 1,766 |
 | Validation | 379 |
 | Testing | 379 |
-| **Total** | **2,524** |
+| Total | 2,524 |
 
 The dataset is divided into 70% training, 15% validation, and 15% testing.
 
-## Model Architecture
+4. Model Architecture
 
 The project uses MobileNetV2 with ImageNet pretrained weights for transfer learning.
 
 The classification architecture includes:
 
-1. MobileNetV2 feature extraction
-2. Global Average Pooling
-3. Dropout layer
-4. Dense output layer with six classes
-5. Softmax activation for classification
+- MobileNetV2 feature extraction
+- Global Average Pooling
+- Dropout layer
+- Dense output layer with six classes
+- Softmax activation for classification
 
-Class weighting is used during training to give additional importance to underrepresented waste categories.
+5. Model Performance
 
-## Model Performance
+The trained MobileNetV2 model achieved the following performance on the unseen test dataset.
 
-The improved MobileNetV2 model achieved **81.00% test accuracy** on the unseen test dataset containing 379 images.
-
+**Test Accuracy: 81.00%**
 ### Class-wise Performance
 
 | Waste Category | Precision | Recall | F1-Score |
@@ -82,17 +88,9 @@ The improved MobileNetV2 model achieved **81.00% test accuracy** on the unseen t
 | Plastic | 78% | 71% | 74% |
 | Trash | 53% | 48% | 50% |
 
-### Overall Metrics
+Note: These results are based on the available test dataset. Performance may vary with real-world images.
 
-- Test Accuracy: 81.00%
-- Weighted Precision: 81.10%
-- Weighted Recall: 81.00%
-- Weighted F1-Score: 80.92%
-- Macro F1-Score: 77.17%
-
-**Note:** These results are based on the available held-out test dataset. Performance may vary with real-world images. Trash classification still has scope for improvement.
-
-## Smart Recycling Advisor
+6. Smart Recycling Advisor
 
 After identifying the waste category, the application provides:
 
@@ -103,105 +101,116 @@ After identifying the waste category, the application provides:
 
 The recycling advisor helps users understand how to segregate and dispose of different types of waste.
 
-**Limitation:** A separate Clean Plastic versus Dirty Plastic classification model has not yet been trained. This feature is not currently available as a reliable prediction.
+Note: A separate Clean Plastic versus Dirty Plastic classification model has not yet been trained. This feature is currently treated as unavailable or uncertain.
 
-## Project Structure
+7. Project Structure
 
 ```text
 SmartWaste-AI/
-│
-├── backup/
-├── dataset/
-│   ├── raw/
-│   └── processed/
-│       ├── train/
-│       ├── val/
-│       └── test/
-│
-├── models/
-│   ├── waste_classifier.keras
-│   ├── waste_classifier_mobilenetv2.keras
-│   ├── waste_classifier_mobilenetv2_improved.keras
-│   ├── class_labels.json
-│   ├── mobilenetv2_test_metrics.json
-│   ├── mobilenetv2_training_history.json
-│   ├── mobilenetv2_improved_test_metrics.json
-│   └── mobilenetv2_improved_training_history.json
-│
-├── notebooks/
-├── project_report/
-│   └── figures/
-│
-├── src/
-│   ├── __init__.py
-│   ├── config.py
-│   ├── preprocessing.py
-│   ├── train_model.py
-│   ├── train_mobilenet.py
-│   ├── evaluate_model.py
-│   ├── evaluate_mobilenet.py
-│   ├── prediction.py
-│   ├── plastic_classifier.py
-│   └── recycling_advisor.py
-│
-├── app.py
-├── requirements.txt
-├── README.md
-└── .gitignore
+|
+|-- dataset/
+|   |-- raw/
+|   |   |-- dataset-resized/
+|   |-- processed/
+|       |-- train/
+|       |-- val/
+|       |-- test/
+|
+|-- models/
+|   |-- class_labels.json
+|   |-- evaluation_metrics.json
+|   |-- mobilenetv2_improved_test_metrics.json
+|   |-- mobilenetv2_improved_training_history.json
+|   |-- mobilenetv2_test_metrics.json
+|   |-- mobilenetv2_training_history.json
+|   |-- waste_classifier_mobilenetv2_improved.keras
+|   |-- waste_classifier_mobilenetv2.keras
+|   |-- waste_classifier.keras
+|   |-- waste_training_history.json
+|
+|-- notebooks/
+|   |-- plastic_condition.ipynb
+|   |-- waste_classification.ipynb
+|
+|-- project_report/
+|   |-- figures/
+|       |-- confusion_matrix.png
+|       |-- training_metrics.png
+|
+|-- screenshots/
+|   |-- home.png
+|   |-- classifier.png
+|   |-- about.png
+|
+|-- src/
+|   |-- __init__.py
+|   |-- config.py
+|   |-- preprocessing.py
+|   |-- train_model.py
+|   |-- train_mobilenet.py
+|   |-- evaluate_model.py
+|   |-- evaluate_mobilenet.py
+|   |-- prediction.py
+|   |-- plastic_classifier.py
+|   |-- recycling_advisor.py
+|
+|-- app.py
+|-- requirements.txt
+|-- README.md
+|-- .gitignore
 ```
 
-## Installation and Setup
+8. Installation and Setup
 
-### Step 1: Clone the Repository
+Step 1: Clone the Repository
 
 ```bash
 git clone https://github.com/sivarathriadinarayana468-commits/SmartWaste-AI.git
 cd SmartWaste-AI
 ```
 
-### Step 2: Create a Virtual Environment
+Step 2: Create a Virtual Environment
 
-```bash
+```powershell
 python -m venv .venv
 ```
 
-### Step 3: Activate the Virtual Environment
-
-For Windows PowerShell:
+Step 3: Activate the Virtual Environment
 
 ```powershell
-.venv\Scripts\Activate.ps1
+.\.venv\Scripts\Activate.ps1
 ```
 
-### Step 4: Install Required Libraries
+Step 4: Install Required Libraries
 
-```bash
+```powershell
 pip install -r requirements.txt
 ```
 
-### Step 5: Run the Application
+Step 5: Run the Application
 
-```bash
+```powershell
 python -m streamlit run app.py
 ```
 
 Open the following URL in your browser:
 
+```text
 http://localhost:8501
+```
 
-## Application Screenshots
+## 9. Application Screenshots
 
-Add screenshots of the working application to demonstrate its features.
+### Home Page
+![Home Page](screenshots/home.png)
 
-Suggested screenshots:
+### Waste Classification
+![Classification](screenshots/classifier.png)
 
-- Home page
-- Waste image upload page
-- Classification result
-- Category probability distribution
-- Smart Recycling Advisor
+### About
+![About](screenshots/about.png)
 
-## Future Enhancements
+10. Future Enhancements
 
 - Train a separate Clean Plastic and Dirty Plastic classification model.
 - Improve model performance for underrepresented waste categories.
@@ -210,15 +219,20 @@ Suggested screenshots:
 - Improve recycling recommendations.
 - Deploy the application online.
 
-## Project Information
+## 11. Project Information
 
-- **Project Name:** SmartWaste AI
-- **Project Domain:** Artificial Intelligence and Deep Learning
-- **Main Model:** MobileNetV2 with Class Weighting
-- **Programming Language:** Python
-- **Application Framework:** Streamlit
-- **Model Test Accuracy:** 81.00%
+**Project Name:** SmartWaste AI
+
+**Project Domain:** Artificial Intelligence and Deep Learning
+
+**Main Model:** MobileNetV2
+
+**Programming Language:** Python
+
+**Application Framework:** Streamlit
+
+**Model Test Accuracy:** 81.00%
 
 ---
 
-**SmartWaste AI – Making Waste Segregation Smarter Through Artificial Intelligence.**
+**SmartWaste AI - Making Waste Segregation Smarter Through Artificial Intelligence.**
